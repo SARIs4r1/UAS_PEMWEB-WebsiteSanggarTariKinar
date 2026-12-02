@@ -2,67 +2,74 @@
 
 UAS Pemrograman Web: Sari (D1041241061)
 
-Sanggar Tari Kinar adalah sanggar seni tari yang berpusat di Kecamatan Tekarang, Kabupaten Sambas, Kalimantan Barat, dengan pusat latihan di SMAN 1 Tekarang. Website ini adalah **company profile** sanggar. Penyewaan kostum dan properti tari hanya layanan pelengkap.
+Sanggar Tari Kinar adalah sanggar seni tari yang berpusat di Kecamatan Tekarang, Kabupaten Sambas, Kalimantan Barat, dengan pusat latihan di SMAN 1 Tekarang. Website ini adalah **company profile** sanggar, dengan layanan penyewaan kostum dan properti tari sebagai fitur pelengkap.
+
+## Link Demo Aplikasi
+
+- **Live Website (Hosting):** http://sanggartarikinar.infinityfreeapp.com
+- **Lokal (Laragon):** `http://localhost/UAS_PEMWEB`
+
+## Akun Uji Coba (Demo)
+
+- **Admin:** `admin@sanggar.test` | Password: `admin123`
+- **Pelanggan:** Dapat mendaftar langsung melalui halaman **Daftar** (`register.php`).
 
 ## Fitur
 
-- Halaman publik: beranda, profil (visi, misi, kontak), tari, kegiatan, galeri foto (dengan lightbox), katalog sewa kostum
-- Autentikasi: register, login, logout (password di-hash, CSRF token, session aman)
-- Role dan access control: **admin** (kelola seluruh isi situs) dan **pelanggan** (ajukan dan pantau sewa)
-- CRUD admin: kegiatan, galeri foto, tari, katalog sewa (semua dengan upload foto), pengaturan teks situs, persetujuan permintaan sewa
+- **Halaman publik:** Beranda, profil (visi, misi, kontak), daftar tari, agenda kegiatan, galeri foto (dengan lightbox), dan katalog sewa kostum
+- **Autentikasi:** Register, login, dan logout (password di-hash menggunakan `password_hash`, proteksi CSRF token, serta session aman)
+- **Role & Access Control (RBAC):** **Admin** (mengelola seluruh konten situs dan persetujuan sewa) dan **Pelanggan** (mengajukan serta memantau riwayat penyewaan)
+- **CRUD Admin:** Kegiatan, galeri foto (multi-upload), tari, katalog sewa (lengkap dengan unggah foto), pengaturan profil situs, serta verifikasi status sewa (otomatis memperbarui stok)
 
-## Tech stack
+## Tech Stack
 
-PHP native, MySQL (PDO), HTML, CSS, dan JavaScript tanpa framework.
+PHP Native (8.x), MySQL (PDO), HTML5, CSS3, dan Vanilla JavaScript tanpa framework.
 
-## Struktur folder
+## Struktur Folder
 
 ```text
-├── admin/              -> halaman khusus role admin (dashboard, kegiatan, galeri, tari, katalog, sewa, pengaturan)
+├── admin/              -> Halaman khusus role admin (dashboard, kegiatan, galeri, tari, katalog, sewa, pengaturan)
 ├── assets/
 │   ├── css/            -> kinar.css (stylesheet utama)
 │   └── js/             -> main.js (interaksi navbar, toast, lightbox galeri)
-├── database/           -> db_sanggar.sql (skema database + data awal)
-├── includes/           -> bootstrap, db, auth (role), helpers (CSRF, upload, setting), header, footer, admin_header, admin_footer
-├── uploads/            -> foto yang diunggah admin (tidak di-commit)
-├── index.php           -> beranda company profile
-├── profil.php          -> profil sanggar (visi, misi, pusat latihan & kontak)
-├── tari.php            -> daftar tarian yang dibawakan sanggar
-├── kegiatan.php        -> agenda & dokumentasi kegiatan sanggar
-├── galeri.php          -> galeri foto sanggar
-├── katalog.php         -> katalog sewa kostum & properti tari (layanan pelengkap)
-├── katalog_detail.php  -> detail item sewa
+├── database/           -> db_sanggar.sql (skema database + data lengkap sanggar)
+├── includes/           -> bootstrap, db, auth (RBAC), helpers (CSRF, upload, setting), header, footer, admin_header, admin_footer
+├── uploads/            -> Direktori penyimpanan foto unggahan
+├── index.php           -> Beranda company profile
+├── profil.php          -> Profil sanggar (visi, misi, pusat latihan & kontak)
+├── tari.php            -> Daftar tarian yang dibawakan sanggar
+├── kegiatan.php        -> Agenda & dokumentasi kegiatan sanggar
+├── galeri.php          -> Galeri foto sanggar
+├── katalog.php         -> Katalog sewa kostum & properti tari (layanan pelengkap)
+├── katalog_detail.php  -> Detail item sewa
 ├── register.php / login.php / logout.php
-├── sewa_ajukan.php     -> form pengajuan sewa (pelanggan)
-└── sewa_saya.php       -> riwayat & status sewa pelanggan
+├── sewa_ajukan.php     -> Form pengajuan sewa (pelanggan)
+└── sewa_saya.php       -> Riwayat & status sewa pelanggan
 ```
 
-## Menjalankan di lokal
+## Menjalankan di Lokal
 
-1. Import `database/db_sanggar.sql` (phpMyAdmin atau `mysql -u root -p < database/db_sanggar.sql`).
-2. Sesuaikan kredensial di `includes/db.php` bila perlu.
-3. Dari folder project: `php -S localhost:8000` (atau buka `http://localhost/UAS_PEMWEB` lewat Laragon).
-4. Buka `http://localhost:8000` di browser.
+1. Pastikan Laragon (Apache & MySQL) sudah berjalan.
+2. Buat database `db_sanggar` di phpMyAdmin dan import file `database/db_sanggar.sql` (atau jalankan `mysql -u root -p < database/db_sanggar.sql`).
+3. Sesuaikan kredensial koneksi database di `includes/db.php` bila perlu (default lokal: host `localhost`, database `db_sanggar`, user `root`, password kosong).
+4. Akses aplikasi melalui browser di `http://localhost/UAS_PEMWEB` (atau jalankan `php -S localhost:8000` dari folder proyek).
 
-Akun admin: `admin@sanggar.test` / `admin123` (ganti setelah deploy). Pelanggan mendaftar lewat halaman Daftar.
+## Mengisi Foto dan Konten
 
-## Mengisi foto dan konten
+Masuk sebagai admin, lalu buka **Panel Admin**:
 
-Masuk sebagai admin, lalu di Panel Admin:
+- **Pengaturan situs:** Foto latar beranda, foto bagian tentang, teks profil, visi, misi, jadwal latihan, WhatsApp, email, dan Instagram
+- **Galeri foto:** Unggah banyak foto sekaligus
+- **Kegiatan, Tari, Katalog sewa:** Tambah, ubah, dan hapus data beserta fotonya
 
-- **Pengaturan situs**: foto latar beranda, foto bagian tentang, teks profil, visi, misi, jadwal latihan, WhatsApp, email, Instagram
-- **Galeri foto**: unggah banyak foto sekaligus
-- **Kegiatan, Tari, Katalog sewa**: tambah, ubah, hapus beserta fotonya
+## Deploy ke Hosting (InfinityFree)
 
-Data tari dan katalog bawaan hanyalah contoh, silakan ubah atau hapus.
+1. Buat database MySQL melalui panel hosting dan catat **MySQL Host Name**, **Database Name**, **Username**, serta **Password**.
+2. Import `database/db_sanggar.sql` ke database hosting melalui phpMyAdmin (hapus baris `CREATE DATABASE` dan `USE` jika database sudah dibuat otomatis oleh panel hosting).
+3. Sesuaikan kredensial database pada `includes/db.php` dengan detail database hosting.
+4. Unggah seluruh file proyek ke dalam folder `htdocs` melalui File Manager / FTP dan pastikan folder `uploads/` memiliki izin tulis (`755` atau `775`).
 
-## Deploy
-
-1. Buat database di hosting, import `database/db_sanggar.sql` (hapus dua baris `CREATE DATABASE` dan `USE` bila hosting sudah menyediakan database).
-2. Isi kredensial hosting di `includes/db.php`.
-3. Upload semua file lewat FTP/File Manager dan pastikan folder `uploads/` bisa ditulis (izin 755 atau 775).
-
-## Progres
+## Progres Pengerjaan
 
 ### Tahap 1 (20 November 2026)
 - Analisis kebutuhan sistem: fitur utama (company profile, autentikasi, CRUD, role admin dan pelanggan)
@@ -75,7 +82,13 @@ Data tari dan katalog bawaan hanyalah contoh, silakan ubah atau hapus.
 - Perombakan tampilan beranda dan halaman publik agar berfokus pada company profile Sanggar Tari Kinar (Tekarang, Sambas)
 - Penambahan proteksi CSRF dan fitur unggah foto pada formulir
 
-## Catatan pengembangan lanjutan
+### Tahap 3 (3 Desember 2026)
+- Pengisian data asli Sanggar Tari Kinar beserta unggahan 34+ dokumentasi foto pada daftar tari, kegiatan, galeri, dan katalog kostum
+- Ekspor dump database final (`database/db_sanggar.sql`) untuk sinkronisasi antara lingkungan lokal dan produksi
+- Deployment aplikasi ke hosting InfinityFree (`http://sanggartarikinar.infinityfreeapp.com`) dan finalisasi dokumentasi proyek
 
-- Belum ada payment gateway untuk sewa kostum (bisa jadi pengembangan KP).
-- Ketersediaan stok per tanggal belum dihitung; saat ini stok hanya batas jumlah pengajuan.
+## Catatan Pengembangan Lanjutan
+
+- Integrasi *payment gateway* otomatis untuk pembayaran penyewaan kostum.
+- Perhitungan ketersediaan stok kostum berbasis rentang tanggal sewa (*date-range availability*).
+```
