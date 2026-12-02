@@ -1,9 +1,9 @@
 <?php
 
-$DB_HOST = getenv('DB_HOST') ?: 'localhost';
-$DB_NAME = getenv('DB_NAME') ?: 'db_sanggar';
-$DB_USER = getenv('DB_USER') ?: 'root';
-$DB_PASS = getenv('DB_PASS') ?: '';
+$DB_HOST = getenv('DB_HOST') ?: 'sql303.infinityfree.com';
+$DB_NAME = getenv('DB_NAME') ?: 'if0_43597610_db_sanggar';
+$DB_USER = getenv('DB_USER') ?: 'if0_43597610';
+$DB_PASS = getenv('DB_PASS') ?: 'gysT83eKEGYrv';
 
 try {
     $pdo = new PDO(
