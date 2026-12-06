@@ -35,7 +35,7 @@ page_hero($item['nama'], $item['kategori']);
 
             <div class="btn-row">
                 <?php if (!$user): ?>
-                    <a class="btn btn--green" href="login.php">Masuk untuk mengajukan sewa</a>
+                    <a class="btn btn--green" href="sewa_ajukan.php?item_id=<?= (int)$item['id'] ?>">Masuk untuk mengajukan sewa</a>
                 <?php elseif ($user['role'] === 'pelanggan'): ?>
                     <a class="btn btn--green" href="sewa_ajukan.php?item_id=<?= (int)$item['id'] ?>">Ajukan sewa</a>
                 <?php else: ?>

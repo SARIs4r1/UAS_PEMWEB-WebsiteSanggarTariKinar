@@ -23,7 +23,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($user && password_verify($password, $user['password'])) {
         login_user($user);
-        redirect($user['role'] === 'admin' ? 'admin/dashboard.php' : 'index.php');
+
+
+        $redirect_to = $_SESSION['redirect_after_login'] ?? '';
+        unset($_SESSION['redirect_after_login']);
+
+  
+        $aman = $redirect_to !== ''
+            && $redirect_to[0] === '/'
+            && (!isset($redirect_to[1]) || $redirect_to[1] !== '/');
+
+        if ($user['role'] === 'admin') {
+            redirect('admin/dashboard.php');
+        } elseif ($aman) {
+            redirect($redirect_to);
+        } else {
+            redirect('index.php');
+        }
     }
     $error = 'Email atau password salah.';
 }

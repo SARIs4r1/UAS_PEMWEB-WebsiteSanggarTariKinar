@@ -54,6 +54,9 @@ function is_logged_in(): bool
 function require_login(string $base = ''): void
 {
     if (!is_logged_in()) {
+        // Simpan halaman yang sedang diminta, supaya setelah login
+        // user bisa dilempar balik ke sini (misal: ajukan sewa item tertentu).
+        $_SESSION['redirect_after_login'] = $_SERVER['REQUEST_URI'] ?? '';
         header('Location: ' . $base . 'login.php');
         exit;
     }
